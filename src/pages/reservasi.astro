@@ -1,0 +1,411 @@
+---
+import MainLayouts from "../layouts/MainLayouts.astro";
+const {title = "Reservasi Villa - Book Your Dream Villa"} = Astro.props;
+---
+
+<MainLayouts>
+  <title>{title}</title>
+  
+  <!-- Hero Section -->
+  <section class="relative h-80 flex items-center justify-center overflow-hidden mt-20">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/50 z-10"></div>
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1920');"></div>
+    <div class="relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">Reservasi Villa</h1>
+      <p class="text-xl text-gray-200">Pesan villa impian Anda hanya dalam beberapa langkah mudah</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Reservation Form -->
+        <div class="lg:col-span-2">
+          <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Detail Reservasi</h2>
+            
+            <form id="reservation-form" class="space-y-6">
+              <!-- Step 1: Villa Selection -->
+              <div class="space-y-4">
+                <h3 class="text-xl font-semibold text-gray-900 flex items-center">
+                  <span class="w-8 h-8 bg-amber-600 text-white rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                  Pilih Villa
+                </h3>
+                
+                <div class="grid grid-cols-1 gap-4">
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="villa" value="ocean-breeze" class="peer sr-only" required />
+                    <div class="border-2 border-gray-200 rounded-lg p-4 peer-checked:border-amber-600 peer-checked:bg-amber-50 transition-all duration-200 hover:border-amber-300">
+                      <div class="flex justify-between items-start">
+                        <div>
+                          <h4 class="font-semibold text-gray-900">Ocean Breeze Villa</h4>
+                          <p class="text-sm text-gray-600">5 Kamar • Private Pool • Ocean View</p>
+                        </div>
+                        <span class="text-lg font-bold text-amber-600">$850<span class="text-sm text-gray-600">/malam</span></span>
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="villa" value="garden-paradise" class="peer sr-only" />
+                    <div class="border-2 border-gray-200 rounded-lg p-4 peer-checked:border-amber-600 peer-checked:bg-amber-50 transition-all duration-200 hover:border-amber-300">
+                      <div class="flex justify-between items-start">
+                        <div>
+                          <h4 class="font-semibold text-gray-900">Garden Paradise Villa</h4>
+                          <p class="text-sm text-gray-600">4 Kamar • Tropical Garden • Spa</p>
+                        </div>
+                        <span class="text-lg font-bold text-amber-600">$650<span class="text-sm text-gray-600">/malam</span></span>
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="villa" value="sunset-cliff" class="peer sr-only" />
+                    <div class="border-2 border-gray-200 rounded-lg p-4 peer-checked:border-amber-600 peer-checked:bg-amber-50 transition-all duration-200 hover:border-amber-300">
+                      <div class="flex justify-between items-start">
+                        <div>
+                          <h4 class="font-semibold text-gray-900">Sunset Cliff Villa</h4>
+                          <p class="text-sm text-gray-600">6 Kamar • Cliff Top • Wine Cellar</p>
+                        </div>
+                        <span class="text-lg font-bold text-amber-600">$950<span class="text-sm text-gray-600">/malam</span></span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step 2: Dates -->
+              <div class="space-y-4 pt-6 border-t">
+                <h3 class="text-xl font-semibold text-gray-900 flex items-center">
+                  <span class="w-8 h-8 bg-amber-600 text-white rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                  Pilih Tanggal
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="check-in" class="block text-sm font-medium text-gray-700 mb-2">Check-in</label>
+                    <input 
+                      type="date" 
+                      id="check-in" 
+                      name="check-in"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="check-out" class="block text-sm font-medium text-gray-700 mb-2">Check-out</label>
+                    <input 
+                      type="date" 
+                      id="check-out" 
+                      name="check-out"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label for="adults" class="block text-sm font-medium text-gray-700 mb-2">Dewasa</label>
+                    <select 
+                      id="adults" 
+                      name="adults"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      required
+                    >
+                      <option value="1">1 Orang</option>
+                      <option value="2" selected>2 Orang</option>
+                      <option value="3">3 Orang</option>
+                      <option value="4">4 Orang</option>
+                      <option value="5">5 Orang</option>
+                      <option value="6+">6+ Orang</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="children" class="block text-sm font-medium text-gray-700 mb-2">Anak-anak</label>
+                    <select 
+                      id="children" 
+                      name="children"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    >
+                      <option value="0">0 Anak</option>
+                      <option value="1">1 Anak</option>
+                      <option value="2">2 Anak</option>
+                      <option value="3">3 Anak</option>
+                      <option value="4+">4+ Anak</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3: Guest Information -->
+              <div class="space-y-4 pt-6 border-t">
+                <h3 class="text-xl font-semibold text-gray-900 flex items-center">
+                  <span class="w-8 h-8 bg-amber-600 text-white rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                  Informasi Tamu
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">Nama Depan</label>
+                    <input 
+                      type="text" 
+                      id="first-name" 
+                      name="first-name"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Nama Belakang</label>
+                    <input 
+                      type="text" 
+                      id="last-name" 
+                      name="last-name"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                  <input 
+                    type="email" 
+                    id="email" 
+                    name="email"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon</label>
+                  <input 
+                    type="tel" 
+                    id="phone" 
+                    name="phone"
+                    placeholder="+62"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label for="special-requests" class="block text-sm font-medium text-gray-700 mb-2">Permintaan Khusus (Opsional)</label>
+                  <textarea 
+                    id="special-requests" 
+                    name="special-requests"
+                    rows="4"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    placeholder="Ceritakan kebutuhan khusus Anda..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="pt-6">
+                <button 
+                  type="submit"
+                  class="w-full px-8 py-4 bg-gradient-to-r from-amber-600 to-amber-700 text-white text-lg font-semibold rounded-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                >
+                  Lanjutkan ke Pembayaran
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Booking Summary -->
+        <div class="lg:col-span-1">
+          <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">Ringkasan Pemesanan</h3>
+            
+            <div id="summary-content" class="space-y-4">
+              <div class="p-4 bg-gray-50 rounded-lg">
+                <p class="text-sm text-gray-600 mb-2">Villa Dipilih</p>
+                <p id="selected-villa" class="font-semibold text-gray-900">Pilih villa terlebih dahulu</p>
+              </div>
+
+              <div class="p-4 bg-gray-50 rounded-lg">
+                <p class="text-sm text-gray-600 mb-2">Tanggal Menginap</p>
+                <p id="selected-dates" class="font-semibold text-gray-900">-</p>
+              </div>
+
+              <div class="p-4 bg-gray-50 rounded-lg">
+                <p class="text-sm text-gray-600 mb-2">Jumlah Tamu</p>
+                <p id="selected-guests" class="font-semibold text-gray-900">2 Dewasa, 0 Anak</p>
+              </div>
+
+              <div class="border-t pt-4 space-y-2">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Harga per malam</span>
+                  <span id="price-per-night" class="font-semibold">$0</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Jumlah malam</span>
+                  <span id="total-nights" class="font-semibold">0</span>
+                </div>
+                <div class="flex justify-between text-sm text-gray-600">
+                  <span>Pajak & Layanan (15%)</span>
+                  <span id="tax-amount">$0</span>
+                </div>
+              </div>
+
+              <div class="border-t pt-4">
+                <div class="flex justify-between items-center">
+                  <span class="text-lg font-semibold text-gray-900">Total</span>
+                  <span id="total-price" class="text-2xl font-bold text-amber-600">$0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-amber-50 rounded-lg">
+              <div class="flex items-start">
+                <svg class="w-5 h-5 text-amber-600 mt-0.5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <p class="text-sm text-gray-700">Pembatalan gratis hingga 48 jam sebelum check-in</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Book With Us -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">Mengapa Pesan Dengan Kami?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-2">Best Price Guarantee</h4>
+          <p class="text-sm text-gray-600">Jaminan harga terbaik</p>
+        </div>
+
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-2">Secure Payment</h4>
+          <p class="text-sm text-gray-600">Pembayaran aman</p>
+        </div>
+
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+            </svg>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-2">Free Cancellation</h4>
+          <p class="text-sm text-gray-600">Pembatalan gratis</p>
+        </div>
+
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-2">24/7 Support</h4>
+          <p class="text-sm text-gray-600">Dukungan nonstop</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayouts>
+
+<script>
+  const villaRadios = document.querySelectorAll('input[name="villa"]');
+  const checkInInput = document.getElementById('check-in') as HTMLInputElement;
+  const checkOutInput = document.getElementById('check-out') as HTMLInputElement;
+  const adultsSelect = document.getElementById('adults') as HTMLSelectElement;
+  const childrenSelect = document.getElementById('children') as HTMLSelectElement;
+  const form = document.getElementById('reservation-form') as HTMLFormElement;
+
+  const villaNames: {[key: string]: string} = {
+    'ocean-breeze': 'Ocean Breeze Villa',
+    'garden-paradise': 'Garden Paradise Villa',
+    'sunset-cliff': 'Sunset Cliff Villa'
+  };
+
+  const villaPrices: {[key: string]: number} = {
+    'ocean-breeze': 850,
+    'garden-paradise': 650,
+    'sunset-cliff': 950
+  };
+
+  function updateSummary() {
+    const selectedVilla = document.querySelector('input[name="villa"]:checked') as HTMLInputElement;
+    const selectedVillaEl = document.getElementById('selected-villa');
+    const pricePerNightEl = document.getElementById('price-per-night');
+    const totalNightsEl = document.getElementById('total-nights');
+    const taxAmountEl = document.getElementById('tax-amount');
+    const totalPriceEl = document.getElementById('total-price');
+    const selectedDatesEl = document.getElementById('selected-dates');
+    const selectedGuestsEl = document.getElementById('selected-guests');
+
+    if (selectedVilla && selectedVillaEl) {
+      const villaValue = selectedVilla.value;
+      selectedVillaEl.textContent = villaNames[villaValue];
+      if (pricePerNightEl) {
+        pricePerNightEl.textContent = `$${villaPrices[villaValue]}`;
+      }
+    }
+
+    if (checkInInput?.value && checkOutInput?.value && selectedDatesEl) {
+      const checkIn = new Date(checkInInput.value);
+      const checkOut = new Date(checkOutInput.value);
+      const nights = Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24));
+      
+      if (nights > 0) {
+        selectedDatesEl.textContent = `${checkInInput.value} - ${checkOutInput.value}`;
+        if (totalNightsEl) totalNightsEl.textContent = `${nights}`;
+
+        if (selectedVilla) {
+          const basePrice = villaPrices[selectedVilla.value] * nights;
+          const tax = basePrice * 0.15;
+          const total = basePrice + tax;
+          
+          if (taxAmountEl) taxAmountEl.textContent = `$${tax.toFixed(2)}`;
+          if (totalPriceEl) totalPriceEl.textContent = `$${total.toFixed(2)}`;
+        }
+      }
+    }
+
+    if (selectedGuestsEl) {
+      const adults = adultsSelect?.value || '2';
+      const children = childrenSelect?.value || '0';
+      selectedGuestsEl.textContent = `${adults} Dewasa, ${children} Anak`;
+    }
+  }
+
+  villaRadios.forEach(radio => {
+    radio.addEventListener('change', updateSummary);
+  });
+
+  checkInInput?.addEventListener('change', updateSummary);
+  checkOutInput?.addEventListener('change', updateSummary);
+  adultsSelect?.addEventListener('change', updateSummary);
+  childrenSelect?.addEventListener('change', updateSummary);
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Terima kasih! Reservasi Anda sedang diproses. Tim kami akan menghubungi Anda segera.');
+  });
+
+  // Set minimum date to today
+  const today = new Date().toISOString().split('T')[0];
+  if (checkInInput) checkInInput.min = today;
+  if (checkOutInput) checkOutInput.min = today;
+</script>

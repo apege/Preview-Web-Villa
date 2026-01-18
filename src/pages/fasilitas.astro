@@ -1,0 +1,329 @@
+---
+import MainLayouts from "../layouts/MainLayouts.astro";
+const {title = "Fasilitas - World Class Amenities"} = Astro.props;
+
+const facilities = [
+  {
+    id: 1,
+    category: "Wellness & Spa",
+    name: "Luxury Spa & Wellness Center",
+    description: "Manjakan diri Anda dengan perawatan spa kelas dunia. Tim terapis profesional kami siap memberikan pengalaman relaksasi yang tak terlupakan.",
+    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800",
+    features: [
+      "Balinese Massage",
+      "Hot Stone Therapy",
+      "Aromatherapy",
+      "Facial Treatment",
+      "Body Scrub & Wrap",
+      "Couples Treatment Room"
+    ],
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>`
+  },
+  {
+    id: 2,
+    category: "Dining",
+    name: "Private Chef & Fine Dining",
+    description: "Nikmati pengalaman kuliner eksklusif dengan chef pribadi yang siap menyajikan hidangan dari berbagai masakan dunia.",
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800",
+    features: [
+      "Private Chef Service",
+      "Customized Menu",
+      "Wine & Cocktail Bar",
+      "Breakfast in Bed",
+      "BBQ & Outdoor Dining",
+      "Cooking Class"
+    ],
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>`
+  },
+  {
+    id: 3,
+    category: "Recreation",
+    name: "Infinity Pool & Water Features",
+    description: "Berenang di infinity pool yang menghadap langsung ke pemandangan spektakuler sambil menikmati sunset yang memukau.",
+    image: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=800",
+    features: [
+      "Infinity Pool",
+      "Kids Pool",
+      "Jacuzzi & Hot Tub",
+      "Pool Bar",
+      "Sunbeds & Cabanas",
+      "Pool Butler Service"
+    ],
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path>`
+  },
+  {
+    id: 4,
+    category: "Fitness",
+    name: "State-of-the-Art Fitness Center",
+    description: "Jaga kebugaran Anda dengan peralatan gym lengkap dan program personal training yang disesuaikan dengan kebutuhan.",
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800",
+    features: [
+      "Modern Gym Equipment",
+      "Personal Trainer",
+      "Yoga & Meditation",
+      "Outdoor Workout Area",
+      "Group Classes",
+      "Fitness Assessment"
+    ],
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>`
+  },
+  {
+    id: 5,
+    category: "Entertainment",
+    name: "Entertainment & Recreation",
+    description: "Berbagai pilihan hiburan untuk segala usia, dari home cinema hingga kids club dengan aktivitas seru.",
+    image: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=800",
+    features: [
+      "Home Cinema",
+      "Game Room",
+      "Kids Club",
+      "Library & Reading Room",
+      "Music Room",
+      "Board Games Collection"
+    ],
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>`
+  },
+  {
+    id: 6,
+    category: "Services",
+    name: "Concierge & Butler Service",
+    description: "Tim concierge dan butler profesional siap membantu segala kebutuhan Anda 24 jam sehari, 7 hari seminggu.",
+    image: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800",
+    features: [
+      "24/7 Concierge",
+      "Personal Butler",
+      "Airport Transfer",
+      "Tour Arrangement",
+      "Event Planning",
+      "Laundry & Housekeeping"
+    ],
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>`
+  }
+];
+---
+
+<MainLayouts>
+  <title>{title}</title>
+  
+  <!-- Hero Section -->
+  <section class="relative h-96 flex items-center justify-center overflow-hidden mt-20">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/50 z-10"></div>
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1920');"></div>
+    <div class="relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">Fasilitas Kelas Dunia</h1>
+      <p class="text-xl text-gray-200">Segala yang Anda butuhkan untuk pengalaman sempurna</p>
+    </div>
+  </section>
+
+  <!-- Category Filter -->
+  <section class="py-8 bg-white border-b sticky top-20 z-30">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button class="category-btn bg-gradient-to-r from-amber-600 to-amber-700 text-white px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="all">
+          Semua Fasilitas
+        </button>
+        <button class="category-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="Wellness & Spa">
+          Wellness & Spa
+        </button>
+        <button class="category-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="Dining">
+          Dining
+        </button>
+        <button class="category-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="Recreation">
+          Recreation
+        </button>
+        <button class="category-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="Fitness">
+          Fitness
+        </button>
+        <button class="category-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="Entertainment">
+          Entertainment
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities Grid -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-12">
+        {facilities.map((facility, index) => (
+          <div 
+            class="facility-item bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300" 
+            data-category={facility.category}
+          >
+            <div class={`grid grid-cols-1 lg:grid-cols-2 gap-0 ${index % 2 === 0 ? '' : 'lg:grid-flow-dense'}`}>
+              <!-- Image -->
+              <div class={`relative overflow-hidden h-80 lg:h-auto ${index % 2 === 0 ? '' : 'lg:col-start-2'}`}>
+                <img 
+                  src={facility.image} 
+                  alt={facility.name}
+                  class="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                />
+                <div class="absolute top-6 left-6 bg-amber-600 text-white px-4 py-2 rounded-full font-semibold text-sm">
+                  {facility.category}
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class={`p-8 lg:p-12 flex flex-col justify-center ${index % 2 === 0 ? '' : 'lg:col-start-1 lg:row-start-1'}`}>
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mr-4">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <Fragment set:html={facility.icon} />
+                    </svg>
+                  </div>
+                  <h2 class="text-3xl font-bold text-gray-900">{facility.name}</h2>
+                </div>
+                
+                <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                  {facility.description}
+                </p>
+
+                <div class="space-y-3 mb-6">
+                  <h4 class="font-semibold text-gray-900 text-lg">Tersedia:</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {facility.features.map((feature) => (
+                      <div class="flex items-center">
+                        <svg class="w-5 h-5 text-amber-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="flex gap-4">
+                  <a 
+                    href="#reservasi" 
+                    class="px-6 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                  >
+                    Reservasi Sekarang
+                  </a>
+                  <button class="px-6 py-3 border-2 border-amber-600 text-amber-600 font-semibold rounded-lg hover:bg-amber-50 transition-all duration-200">
+                    Pelajari Lebih Lanjut
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Services -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Layanan Tambahan</h2>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Kami menyediakan berbagai layanan ekstra untuk kenyamanan Anda</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 bg-gradient-to-br from-amber-50 to-white rounded-xl border border-gray-100 hover:shadow-lg transition-all duration-300">
+          <div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+            <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+          <h4 class="text-lg font-semibold text-gray-900 mb-2">Photography Service</h4>
+          <p class="text-sm text-gray-600">Dokumentasi profesional untuk momen spesial Anda</p>
+        </div>
+
+        <div class="p-6 bg-gradient-to-br from-amber-50 to-white rounded-xl border border-gray-100 hover:shadow-lg transition-all duration-300">
+          <div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+            <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+            </svg>
+          </div>
+          <h4 class="text-lg font-semibold text-gray-900 mb-2">Water Sports</h4>
+          <p class="text-sm text-gray-600">Surfing, diving, snorkeling, dan aktivitas air lainnya</p>
+        </div>
+
+        <div class="p-6 bg-gradient-to-br from-amber-50 to-white rounded-xl border border-gray-100 hover:shadow-lg transition-all duration-300">
+          <div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+            <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+            </svg>
+          </div>
+          <h4 class="text-lg font-semibold text-gray-900 mb-2">Cultural Tours</h4>
+          <p class="text-sm text-gray-600">Jelajahi budaya dan tradisi Bali yang menakjubkan</p>
+        </div>
+
+        <div class="p-6 bg-gradient-to-br from-amber-50 to-white rounded-xl border border-gray-100 hover:shadow-lg transition-all duration-300">
+          <div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+            <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h4 class="text-lg font-semibold text-gray-900 mb-2">Babysitting Service</h4>
+          <p class="text-sm text-gray-600">Pengasuh berpengalaman untuk kenyamanan keluarga Anda</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Tertarik dengan Fasilitas Kami?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+        Hubungi tim kami untuk informasi lebih lanjut atau untuk memesan villa impian Anda
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/reservasi" class="px-8 py-4 bg-white text-amber-600 font-semibold rounded-full hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+          Reservasi Sekarang
+        </a>
+        <a href="#kontak" class="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-semibold rounded-full border-2 border-white hover:bg-white hover:text-amber-600 transition-all duration-300">
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayouts>
+
+<script>
+  const categoryBtns = document.querySelectorAll('.category-btn');
+  const facilityItems = document.querySelectorAll('.facility-item');
+
+  categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-category');
+      
+      // Update active button
+      categoryBtns.forEach(b => {
+        b.classList.remove('from-amber-600', 'to-amber-700', 'text-white');
+        b.classList.add('bg-gray-100', 'text-gray-700', 'hover:bg-amber-50', 'hover:text-amber-700');
+      });
+      btn.classList.remove('bg-gray-100', 'text-gray-700', 'hover:bg-amber-50', 'hover:text-amber-700');
+      btn.classList.add('bg-gradient-to-r', 'from-amber-600', 'to-amber-700', 'text-white');
+
+      // Filter facilities
+      facilityItems.forEach(item => {
+        const el = item as HTMLElement;
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          el.style.display = 'block';
+          setTimeout(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          }, 10);
+        } else {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            el.style.display = 'none';
+          }, 300);
+        }
+      });
+    });
+  });
+
+  // Initial animation
+  facilityItems.forEach(item => {
+    const el = item as HTMLElement;
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+    el.style.transition = 'all 0.3s ease';
+  });
+</script>

@@ -1,0 +1,442 @@
+---
+import MainLayouts from "../layouts/MainLayouts.astro";
+const {title = "Galeri - Jelajahi Villa Mewah Kami"} = Astro.props;
+
+const galleries = [
+  {
+    id: 1,
+    category: "Villa Exterior",
+    title: "Ocean View Architecture",
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+    description: "Arsitektur modern dengan pemandangan laut"
+  },
+  {
+    id: 2,
+    category: "Villa Interior",
+    title: "Luxury Living Room",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+    description: "Ruang tamu mewah dengan desain kontemporer"
+  },
+  {
+    id: 3,
+    category: "Pool & Garden",
+    title: "Infinity Pool Paradise",
+    image: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=800",
+    description: "Infinity pool dengan pemandangan spektakuler"
+  },
+  {
+    id: 4,
+    category: "Villa Interior",
+    title: "Master Bedroom Suite",
+    image: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800",
+    description: "Kamar tidur utama dengan kenyamanan maksimal"
+  },
+  {
+    id: 5,
+    category: "Dining",
+    title: "Elegant Dining Area",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",
+    description: "Area makan dengan suasana elegan"
+  },
+  {
+    id: 6,
+    category: "Villa Exterior",
+    title: "Tropical Garden View",
+    image: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?w=800",
+    description: "Taman tropis yang asri dan menenangkan"
+  },
+  {
+    id: 7,
+    category: "Pool & Garden",
+    title: "Sunset Pool Lounge",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800",
+    description: "Area santai di tepi kolam saat sunset"
+  },
+  {
+    id: 8,
+    category: "Villa Interior",
+    title: "Modern Bathroom",
+    image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800",
+    description: "Kamar mandi modern dengan bathtub mewah"
+  },
+  {
+    id: 9,
+    category: "Amenities",
+    title: "Private Spa Room",
+    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800",
+    description: "Ruang spa pribadi untuk relaksasi"
+  },
+  {
+    id: 10,
+    category: "Villa Exterior",
+    title: "Cliff Top Villa",
+    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+    description: "Villa di atas tebing dengan view dramatis"
+  },
+  {
+    id: 11,
+    category: "Dining",
+    title: "Outdoor BBQ Area",
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800",
+    description: "Area BBQ outdoor dengan pemandangan indah"
+  },
+  {
+    id: 12,
+    category: "Amenities",
+    title: "Fitness & Wellness",
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800",
+    description: "Fasilitas fitness lengkap dan modern"
+  },
+  {
+    id: 13,
+    category: "Pool & Garden",
+    title: "Tropical Oasis",
+    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",
+    description: "Oasis tropis dengan kolam renang pribadi"
+  },
+  {
+    id: 14,
+    category: "Villa Interior",
+    title: "Cozy Reading Corner",
+    image: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800",
+    description: "Sudut baca yang nyaman dan tenang"
+  },
+  {
+    id: 15,
+    category: "Villa Exterior",
+    title: "Rice Field Serenity",
+    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800",
+    description: "Villa dengan pemandangan sawah hijau"
+  }
+];
+---
+
+<MainLayouts>
+  <title>{title}</title>
+  
+  <!-- Hero Section -->
+  <section class="relative h-96 flex items-center justify-center overflow-hidden mt-20">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/50 z-10"></div>
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1920');"></div>
+    <div class="relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">Galeri Villa</h1>
+      <p class="text-xl text-gray-200">Jelajahi keindahan dan kemewahan villa kami melalui foto-foto menakjubkan</p>
+    </div>
+  </section>
+
+  <!-- Category Filter -->
+  <section class="py-8 bg-white border-b sticky top-20 z-30">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button class="gallery-filter-btn bg-gradient-to-r from-amber-600 to-amber-700 text-white px-6 py-2 rounded-full font-medium transition-all duration-300" data-filter="all">
+          Semua Foto
+        </button>
+        <button class="gallery-filter-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-filter="Villa Exterior">
+          Villa Exterior
+        </button>
+        <button class="gallery-filter-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-filter="Villa Interior">
+          Villa Interior
+        </button>
+        <button class="gallery-filter-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-filter="Pool & Garden">
+          Pool & Garden
+        </button>
+        <button class="gallery-filter-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-filter="Dining">
+          Dining
+        </button>
+        <button class="gallery-filter-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-filter="Amenities">
+          Amenities
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {galleries.map((item) => (
+          <div 
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white" 
+            data-category={item.category}
+            data-id={item.id}
+          >
+            <div class="relative overflow-hidden aspect-[4/3]">
+              <img 
+                src={item.image} 
+                alt={item.title}
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              
+              <!-- Category Badge -->
+              <div class="absolute top-4 left-4 bg-amber-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                {item.category}
+              </div>
+
+              <!-- Overlay Content -->
+              <div class="absolute inset-x-0 bottom-0 p-6 text-white transform translate-y-6 group-hover:translate-y-0 transition-transform duration-300">
+                <h3 class="text-xl font-bold mb-2">{item.title}</h3>
+                <p class="text-sm text-gray-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                  {item.description}
+                </p>
+              </div>
+
+              <!-- View Icon -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Tour CTA -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-r from-amber-600 to-amber-700 rounded-3xl overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+          <div class="p-12 lg:p-16 flex flex-col justify-center text-white">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Ingin Melihat Lebih Dekat?</h2>
+            <p class="text-xl mb-8 opacity-90">
+              Nikmati tur virtual 360° dari kenyamanan rumah Anda atau kunjungi langsung villa kami untuk pengalaman yang lebih personal.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#" class="px-8 py-4 bg-white text-amber-600 font-semibold rounded-full text-center hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                Tur Virtual 360°
+              </a>
+              <a href="#kontak" class="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-semibold rounded-full border-2 border-white text-center hover:bg-white hover:text-amber-600 transition-all duration-300">
+                Jadwalkan Kunjungan
+              </a>
+            </div>
+          </div>
+          <div class="relative h-80 lg:h-auto">
+            <img 
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" 
+              alt="Virtual Tour"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-bold text-amber-600 mb-2">15+</div>
+          <div class="text-gray-600 font-medium">Villa Mewah</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-bold text-amber-600 mb-2">500+</div>
+          <div class="text-gray-600 font-medium">Tamu Puas</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-bold text-amber-600 mb-2">25+</div>
+          <div class="text-gray-600 font-medium">Fasilitas Premium</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-bold text-amber-600 mb-2">4.9</div>
+          <div class="text-gray-600 font-medium">Rating Rata-rata</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+    <button id="close-lightbox" class="absolute top-6 right-6 text-white hover:text-amber-400 transition-colors duration-200">
+      <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <button id="prev-image" class="absolute left-6 top-1/2 -translate-y-1/2 text-white hover:text-amber-400 transition-colors duration-200">
+      <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+    </button>
+
+    <button id="next-image" class="absolute right-6 top-1/2 -translate-y-1/2 text-white hover:text-amber-400 transition-colors duration-200">
+      <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+
+    <div class="max-w-6xl w-full">
+      <img id="lightbox-image" src="" alt="" class="w-full h-auto max-h-[80vh] object-contain rounded-lg" />
+      <div class="text-center mt-6">
+        <h3 id="lightbox-title" class="text-2xl font-bold text-white mb-2"></h3>
+        <p id="lightbox-description" class="text-gray-300"></p>
+        <div class="mt-4">
+          <span id="lightbox-category" class="inline-block bg-amber-600 text-white px-4 py-1 rounded-full text-sm font-semibold"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</MainLayouts>
+
+<script>
+  const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightbox-image') as HTMLImageElement;
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxDescription = document.getElementById('lightbox-description');
+  const lightboxCategory = document.getElementById('lightbox-category');
+  const closeLightbox = document.getElementById('close-lightbox');
+  const prevBtn = document.getElementById('prev-image');
+  const nextBtn = document.getElementById('next-image');
+
+  let currentImageIndex = 0;
+  let currentFilter = 'all';
+  let visibleImages: Element[] = [];
+
+  const galleryData = [
+    { id: 1, category: "Villa Exterior", title: "Ocean View Architecture", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800", description: "Arsitektur modern dengan pemandangan laut" },
+    { id: 2, category: "Villa Interior", title: "Luxury Living Room", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800", description: "Ruang tamu mewah dengan desain kontemporer" },
+    { id: 3, category: "Pool & Garden", title: "Infinity Pool Paradise", image: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=800", description: "Infinity pool dengan pemandangan spektakuler" },
+    { id: 4, category: "Villa Interior", title: "Master Bedroom Suite", image: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800", description: "Kamar tidur utama dengan kenyamanan maksimal" },
+    { id: 5, category: "Dining", title: "Elegant Dining Area", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800", description: "Area makan dengan suasana elegan" },
+    { id: 6, category: "Villa Exterior", title: "Tropical Garden View", image: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?w=800", description: "Taman tropis yang asri dan menenangkan" },
+    { id: 7, category: "Pool & Garden", title: "Sunset Pool Lounge", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800", description: "Area santai di tepi kolam saat sunset" },
+    { id: 8, category: "Villa Interior", title: "Modern Bathroom", image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800", description: "Kamar mandi modern dengan bathtub mewah" },
+    { id: 9, category: "Amenities", title: "Private Spa Room", image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800", description: "Ruang spa pribadi untuk relaksasi" },
+    { id: 10, category: "Villa Exterior", title: "Cliff Top Villa", image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800", description: "Villa di atas tebing dengan view dramatis" },
+    { id: 11, category: "Dining", title: "Outdoor BBQ Area", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800", description: "Area BBQ outdoor dengan pemandangan indah" },
+    { id: 12, category: "Amenities", title: "Fitness & Wellness", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800", description: "Fasilitas fitness lengkap dan modern" },
+    { id: 13, category: "Pool & Garden", title: "Tropical Oasis", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800", description: "Oasis tropis dengan kolam renang pribadi" },
+    { id: 14, category: "Villa Interior", title: "Cozy Reading Corner", image: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800", description: "Sudut baca yang nyaman dan tenang" },
+    { id: 15, category: "Villa Exterior", title: "Rice Field Serenity", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800", description: "Villa dengan pemandangan sawah hijau" }
+  ];
+
+  function updateVisibleImages() {
+    visibleImages = Array.from(galleryItems).filter(item => {
+      const el = item as HTMLElement;
+      return el.style.display !== 'none';
+    });
+  }
+
+  // Filter functionality
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter') || 'all';
+      currentFilter = filter;
+      
+      // Update active button
+      filterBtns.forEach(b => {
+        b.classList.remove('from-amber-600', 'to-amber-700', 'text-white');
+        b.classList.add('bg-gray-100', 'text-gray-700', 'hover:bg-amber-50', 'hover:text-amber-700');
+      });
+      btn.classList.remove('bg-gray-100', 'text-gray-700', 'hover:bg-amber-50', 'hover:text-amber-700');
+      btn.classList.add('bg-gradient-to-r', 'from-amber-600', 'to-amber-700', 'text-white');
+
+      // Filter gallery items
+      galleryItems.forEach(item => {
+        const el = item as HTMLElement;
+        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+          el.style.display = 'block';
+          setTimeout(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'scale(1)';
+          }, 10);
+        } else {
+          el.style.opacity = '0';
+          el.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            el.style.display = 'none';
+          }, 300);
+        }
+      });
+
+      updateVisibleImages();
+    });
+  });
+
+  // Lightbox functionality
+  galleryItems.forEach((item, index) => {
+    item.addEventListener('click', () => {
+      const id = parseInt(item.getAttribute('data-id') || '0');
+      const data = galleryData.find(g => g.id === id);
+      
+      if (data && lightboxImage && lightboxTitle && lightboxDescription && lightboxCategory) {
+        lightboxImage.src = data.image;
+        lightboxTitle.textContent = data.title;
+        lightboxDescription.textContent = data.description;
+        lightboxCategory.textContent = data.category;
+        
+        updateVisibleImages();
+        currentImageIndex = visibleImages.indexOf(item);
+        
+        lightbox?.classList.remove('hidden');
+        lightbox?.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  closeLightbox?.addEventListener('click', () => {
+    lightbox?.classList.add('hidden');
+    lightbox?.classList.remove('flex');
+    document.body.style.overflow = 'auto';
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    if (visibleImages.length === 0) return;
+    currentImageIndex = (currentImageIndex - 1 + visibleImages.length) % visibleImages.length;
+    const item = visibleImages[currentImageIndex];
+    const id = parseInt(item.getAttribute('data-id') || '0');
+    const data = galleryData.find(g => g.id === id);
+    
+    if (data && lightboxImage && lightboxTitle && lightboxDescription && lightboxCategory) {
+      lightboxImage.src = data.image;
+      lightboxTitle.textContent = data.title;
+      lightboxDescription.textContent = data.description;
+      lightboxCategory.textContent = data.category;
+    }
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (visibleImages.length === 0) return;
+    currentImageIndex = (currentImageIndex + 1) % visibleImages.length;
+    const item = visibleImages[currentImageIndex];
+    const id = parseInt(item.getAttribute('data-id') || '0');
+    const data = galleryData.find(g => g.id === id);
+    
+    if (data && lightboxImage && lightboxTitle && lightboxDescription && lightboxCategory) {
+      lightboxImage.src = data.image;
+      lightboxTitle.textContent = data.title;
+      lightboxDescription.textContent = data.description;
+      lightboxCategory.textContent = data.category;
+    }
+  });
+
+  // Close lightbox with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    }
+    if (e.key === 'ArrowLeft') prevBtn?.click();
+    if (e.key === 'ArrowRight') nextBtn?.click();
+  });
+
+  // Initial setup
+  galleryItems.forEach(item => {
+    const el = item as HTMLElement;
+    el.style.opacity = '1';
+    el.style.transform = 'scale(1)';
+    el.style.transition = 'all 0.3s ease';
+  });
+
+  updateVisibleImages();
+</script>

@@ -1,0 +1,277 @@
+---
+import MainLayouts from "../layouts/MainLayouts.astro";
+const {title = "Villa Kami - Koleksi Villa Mewah"} = Astro.props;
+
+const villas = [
+  {
+    id: 1,
+    name: "Ocean Breeze Villa",
+    category: "Ocean View",
+    price: 850,
+    bedrooms: 5,
+    bathrooms: 6,
+    area: 450,
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+    features: ["Private Pool", "Ocean View", "Butler Service", "Beach Access"],
+    description: "Villa mewah tepi pantai dengan pemandangan laut spektakuler dan akses langsung ke pantai pribadi. Dilengkapi infinity pool dan fasilitas kelas dunia."
+  },
+  {
+    id: 2,
+    name: "Garden Paradise Villa",
+    category: "Garden View",
+    price: 650,
+    bedrooms: 4,
+    bathrooms: 5,
+    area: 380,
+    image: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?w=800",
+    features: ["Tropical Garden", "Private Pool", "Spa", "Yoga Pavilion"],
+    description: "Oasis tenang di tengah taman tropis yang rimbun. Villa ini menawarkan privasi maksimal dengan sentuhan alam yang menenangkan."
+  },
+  {
+    id: 3,
+    name: "Sunset Cliff Villa",
+    category: "Cliff View",
+    price: 950,
+    bedrooms: 6,
+    bathrooms: 7,
+    area: 520,
+    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+    features: ["Cliff Top", "Sunset View", "Wine Cellar", "Home Cinema"],
+    description: "Villa premium dengan lokasi dramatis di atas tebing. Nikmati pemandangan sunset yang menakjubkan setiap hari dari infinity pool Anda."
+  },
+  {
+    id: 4,
+    name: "Rice Field Haven",
+    category: "Rice Field View",
+    price: 550,
+    bedrooms: 3,
+    bathrooms: 4,
+    area: 320,
+    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",
+    features: ["Rice Field View", "Outdoor Dining", "Library", "Meditation Room"],
+    description: "Pengalaman autentik Bali dengan pemandangan sawah hijau yang mempesona. Perfect untuk yang mencari ketenangan dan koneksi dengan alam."
+  },
+  {
+    id: 5,
+    name: "Modern Sanctuary Villa",
+    category: "Contemporary",
+    price: 750,
+    bedrooms: 4,
+    bathrooms: 5,
+    area: 400,
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+    features: ["Smart Home", "Rooftop Bar", "Gym", "Sound System"],
+    description: "Villa kontemporer dengan teknologi smart home terkini. Desain minimalis modern dengan fasilitas entertainment lengkap."
+  },
+  {
+    id: 6,
+    name: "Traditional Bali Villa",
+    category: "Traditional",
+    price: 600,
+    bedrooms: 4,
+    bathrooms: 4,
+    area: 350,
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800",
+    features: ["Balinese Architecture", "Cultural Experience", "Open Air Bathroom", "Koi Pond"],
+    description: "Arsitektur tradisional Bali yang otentik dengan sentuhan kemewahan modern. Rasakan budaya Bali dalam kenyamanan maksimal."
+  }
+];
+---
+
+<MainLayouts>
+  <title>{title}</title>
+  
+  <!-- Hero Section -->
+  <section class="relative h-96 flex items-center justify-center overflow-hidden mt-20">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40 z-10"></div>
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1920');"></div>
+    <div class="relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">Koleksi Villa Kami</h1>
+      <p class="text-xl text-gray-200">Temukan villa sempurna untuk pengalaman tak terlupakan Anda</p>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <section class="py-8 bg-white border-b sticky top-20 z-30">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-3">
+          <button class="filter-btn bg-gradient-to-r from-amber-600 to-amber-700 text-white px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="all">
+            Semua Villa
+          </button>
+          <button class="filter-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="Ocean View">
+            Ocean View
+          </button>
+          <button class="filter-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="Garden View">
+            Garden View
+          </button>
+          <button class="filter-btn bg-gray-100 text-gray-700 hover:bg-amber-50 hover:text-amber-700 px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="Cliff View">
+            Cliff View
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="sort" class="text-gray-700 font-medium">Urutkan:</label>
+          <select id="sort" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="price-low">Harga Terendah</option>
+            <option value="price-high">Harga Tertinggi</option>
+            <option value="bedrooms">Jumlah Kamar</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Villa Grid -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="villa-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {villas.map((villa) => (
+          <div class="villa-card bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition-all duration-300" data-category={villa.category} data-price={villa.price} data-bedrooms={villa.bedrooms}>
+            <!-- Image -->
+            <div class="relative overflow-hidden h-64">
+              <img src={villa.image} alt={villa.name} class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute top-4 left-4 bg-amber-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                {villa.category}
+              </div>
+              <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
+                <span class="text-amber-600 font-bold text-lg">${villa.price}</span>
+                <span class="text-gray-600 text-sm">/malam</span>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+              <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-amber-600 transition-colors">
+                {villa.name}
+              </h3>
+              <p class="text-gray-600 mb-4" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                {villa.description}
+              </p>
+
+              <!-- Stats -->
+              <div class="flex items-center gap-4 mb-4 text-sm text-gray-700">
+                <div class="flex items-center gap-1">
+                  <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                  </svg>
+                  <span>{villa.bedrooms} Kamar</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                  <span>{villa.area}m²</span>
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div class="flex flex-wrap gap-2 mb-6">
+                {villa.features.slice(0, 3).map((feature) => (
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    {feature}
+                  </span>
+                ))}
+              </div>
+
+              <!-- CTA -->
+              <div class="flex gap-3">
+                <a href={`/villa/${villa.id}`} class="flex-1 text-center px-4 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+                  Lihat Detail
+                </a>
+                <button class="px-4 py-3 border-2 border-amber-600 text-amber-600 font-semibold rounded-lg hover:bg-amber-50 transition-all duration-200">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Tidak Menemukan Villa yang Cocok?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+        Tim kami siap membantu Anda menemukan villa sempurna sesuai kebutuhan
+      </p>
+      <a href="#kontak" class="inline-block px-8 py-4 bg-white text-amber-600 font-semibold rounded-full hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+        Hubungi Concierge Kami
+      </a>
+    </div>
+  </section>
+</MainLayouts>
+
+
+
+<script>
+  // Filter functionality
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const villaCards = document.querySelectorAll('.villa-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-category');
+      
+      // Update active button
+      filterBtns.forEach(b => {
+        b.classList.remove('from-amber-600', 'to-amber-700', 'text-white');
+        b.classList.add('bg-gray-100', 'text-gray-700', 'hover:bg-amber-50', 'hover:text-amber-700');
+      });
+      btn.classList.remove('bg-gray-100', 'text-gray-700', 'hover:bg-amber-50', 'hover:text-amber-700');
+      btn.classList.add('bg-gradient-to-r', 'from-amber-600', 'to-amber-700', 'text-white');
+
+      // Filter villas
+      villaCards.forEach(card => {
+        const el = card as HTMLElement;
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          el.style.display = 'block';
+          setTimeout(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'scale(1)';
+          }, 10);
+        } else {
+          el.style.opacity = '0';
+          el.style.transform = 'scale(0.9)';
+          setTimeout(() => {
+            el.style.display = 'none';
+          }, 300);
+        }
+      });
+    });
+  });
+
+  // Sort functionality
+  const sortSelect = document.getElementById('sort') as HTMLSelectElement;
+  const villaGrid = document.getElementById('villa-grid');
+
+  sortSelect?.addEventListener('change', (e) => {
+    const sortType = (e.target as HTMLSelectElement).value;
+    const cards = Array.from(villaCards);
+
+    cards.sort((a, b) => {
+      if (sortType === 'price-low') {
+        return parseInt(a.getAttribute('data-price') || '0') - parseInt(b.getAttribute('data-price') || '0');
+      } else if (sortType === 'price-high') {
+        return parseInt(b.getAttribute('data-price') || '0') - parseInt(a.getAttribute('data-price') || '0');
+      } else if (sortType === 'bedrooms') {
+        return parseInt(b.getAttribute('data-bedrooms') || '0') - parseInt(a.getAttribute('data-bedrooms') || '0');
+      }
+      return 0;
+    });
+
+    // Re-append sorted cards
+    cards.forEach(card => villaGrid?.appendChild(card));
+  });
+
+  // Initial animation
+  villaCards.forEach(card => {
+    const el = card as HTMLElement;
+    el.style.opacity = '1';
+    el.style.transform = 'scale(1)';
+    el.style.transition = 'all 0.3s ease';
+  });
+</script>
