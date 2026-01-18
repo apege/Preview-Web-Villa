@@ -5,21 +5,21 @@ import "../styles/global.css";
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
   <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
+    <div class="flex items-center justify-between h-16 sm:h-20">
       <!-- Logo -->
       <div class="flex-shrink-0">
         <a href="/" class="flex items-center space-x-2">
-          <svg class="w-10 h-10 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
           </svg>
-          <span class="text-2xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent">
+          <span class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent">
             LuxuryVilla
           </span>
         </a>
       </div>
 
       <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8">
+      <div class="hidden lg:flex items-center space-x-6 xl:space-x-8">
         <a href="/" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200">
           Beranda
         </a>
@@ -38,14 +38,14 @@ import "../styles/global.css";
       </div>
 
       <!-- CTA Button -->
-      <div class="hidden md:block">
-        <a href="/reservasi" class="px-6 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-white font-semibold rounded-full hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+      <div class="hidden lg:block">
+        <a href="/reservasi" class="px-4 xl:px-6 py-2.5 xl:py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-white text-sm xl:text-base font-semibold rounded-full hover:shadow-lg transform hover:scale-105 transition-all duration-200">
           Reservasi Sekarang
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200">
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-amber-500">
         <svg id="menu-icon" class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -56,24 +56,24 @@ import "../styles/global.css";
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="md:hidden hidden pb-4">
-      <div class="flex flex-col space-y-4 pt-4 border-t border-gray-200">
-        <a href="#beranda" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2">
+    <div id="mobile-menu" class="lg:hidden hidden">
+      <div class="flex flex-col space-y-3 py-4 border-t border-gray-200">
+        <a href="/" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2 py-2 hover:bg-amber-50 rounded-lg">
           Beranda
         </a>
-        <a href="#villa" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2">
+        <a href="/about" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2 py-2 hover:bg-amber-50 rounded-lg">
           Villa Kami
         </a>
-        <a href="#fasilitas" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2">
+        <a href="/fasilitas" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2 py-2 hover:bg-amber-50 rounded-lg">
           Fasilitas
         </a>
-        <a href="#galeri" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2">
+        <a href="/galeri" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2 py-2 hover:bg-amber-50 rounded-lg">
           Galeri
         </a>
-        <a href="#kontak" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2">
+        <a href="/kontak" class="text-gray-700 hover:text-amber-600 font-medium transition-colors duration-200 px-2 py-2 hover:bg-amber-50 rounded-lg">
           Kontak
         </a>
-        <a href="#reservasi" class="px-6 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-white font-semibold rounded-full text-center hover:shadow-lg transition-all duration-200">
+        <a href="/reservasi" class="mt-2 px-6 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-white font-semibold rounded-full text-center hover:shadow-lg transition-all duration-200">
           Reservasi Sekarang
         </a>
       </div>
@@ -103,6 +103,16 @@ import "../styles/global.css";
     });
   });
 
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (!target.closest('header') && !mobileMenu?.classList.contains('hidden')) {
+      mobileMenu?.classList.add('hidden');
+      menuIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+    }
+  });
+
   // Add scroll effect
   let lastScroll = 0;
   const header = document.querySelector('header');
@@ -118,4 +128,17 @@ import "../styles/global.css";
     
     lastScroll = currentScroll;
   });
+
+  // Prevent scroll when mobile menu is open
+  const observer = new MutationObserver(() => {
+    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  });
+
+  if (mobileMenu) {
+    observer.observe(mobileMenu, { attributes: true, attributeFilter: ['class'] });
+  }
 </script>
